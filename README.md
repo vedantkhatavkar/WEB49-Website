@@ -53,6 +53,26 @@ npm run dev
 
 Replace the example path with the actual file path. If you deploy to hosting instead, upload your workbook to the **private persistent server volume**, configure its server path, and review downloaded backup copies. Hosting does not automatically write to your PC's Excel file. Never expose the workbook through a public URL.
 
+## Deploy with Railway and the Brevo HTTPS API (v2.4)
+
+1. Connect the GitHub repository to one Railway service and deploy using the Dockerfile at the repository root.
+2. Attach a persistent volume with mount path `/data`. Never delete this volume when updating code. The blank seed workbook only initializes a new volume.
+3. Under Settings > Networking, generate a public HTTPS domain; use target port 8080. The app can use Railway's automatically supplied RAILWAY_PUBLIC_DOMAIN, or explicitly set PUBLIC_ORIGIN to the exact HTTPS address with no trailing slash.
+4. Set the following private service variables, then deploy:
+
+| Variable | Value |
+| --- | --- |
+| PORT | 8080 |
+| DATA_DIR | /data |
+| ADMIN_KEY | Generate a unique random secret (at least 32 characters) |
+| AUTH_SECRET | Generate a different unique random secret (at least 32 characters; keep it stable) |
+| BREVO_API_KEY | The restricted API key generated in your Brevo account |
+| BREVO_SENDER_EMAIL | websitesss49@gmail.com (verify in Brevo first) |
+
+Never commit these values to GitHub. Seal the sensitive variables in Railway. If API access is blocked by Brevo's separate API IP policy, authorize only a verified outbound server IP, not arbitrary addresses. Static outbound IPs are a Railway Pro feature; an enforced allowlist on a changing IP may require a different hosting plan or provider.
+
+Web49 prefers BREVO_API_KEY when supplied, sending over HTTPS port 443. The original SMTP adapter remains available for local Windows testing and for SMTP-enabled hosts; it is not needed on Railway Free/Hobby. The API credentials must be private and the Brevo sender must be verified. Test a new registration and password reset after deployment. Tests use mocks, not real Brevo credentials.
+
 ## Configure real email delivery
 
 On Windows, if python3 is unavailable, use `python -m pip install -r requirements.txt` and set PYTHON_BIN to `python`.

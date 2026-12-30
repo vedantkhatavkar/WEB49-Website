@@ -1,6 +1,6 @@
 {
   "name": "web49",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -9,7 +9,7 @@
   "scripts": {
     "build": "node scripts/embed.mjs",
     "start": "node scripts/server.mjs",
-    "test": "node scripts/embed.mjs && node scripts/test.mjs && node scripts/test-auth.mjs",
+    "test": "node scripts/embed.mjs && node scripts/test.mjs && node scripts/test-auth.mjs && node scripts/test-email.mjs",
     "dev": "node scripts/embed.mjs && node scripts/server.mjs --dev"
   }
 }
