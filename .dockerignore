@@ -1,0 +1,15 @@
+.git
+.openai
+.env*
+.dev-data
+data
+dist
+node_modules
+*.zip
+
+*.xlsx
+__pycache__/
+
+!.env.example
+
+!seed/WEB49 USERS.xlsx

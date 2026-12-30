@@ -1,0 +1,18 @@
+dist/
+site.tar.gz
+
+data/
+.dev-data/
+node_modules/
+.env
+.env.*
+*.zip
+*.log
+
+*.xlsx
+__pycache__/
+
+!.env.example
+
+# Only the verified empty initial workbook is part of the project.
+!seed/WEB49 USERS.xlsx

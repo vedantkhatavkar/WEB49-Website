@@ -1,0 +1,29 @@
+WEB49 AI - WINDOWS ONE-CLICK STARTUP
+
+1. Extract the WHOLE ZIP. Do not run it from inside a ZIP viewer.
+2. Open the extracted Web49 folder.
+3. Double-click START WEB49.cmd. If Node.js or Python is missing,
+   approve the installation prompt. Internet access is required.
+4. When asked, paste your Brevo SMTP login and NEW SMTP key.
+   The key is hidden when entered. Do not share it in ChatGPT.
+   Ensure websitesss49@gmail.com has been verified as a Brevo sender
+   and the transactional-email account is activated. Revoke any SMTP key you have shared or photographed, and generate a new one.
+5. The launcher checks encrypted SMTP authentication and opens Web49
+   in your browser automatically. It does not send a test email.
+   If Brevo blocks the connection, authorize only your trusted outbound IP
+   in Brevo Settings > Security > Authorized IPs, then press Enter to retry.
+6. Register using a different email that you control to test delivery.
+   Check its spam folder if necessary. Real inbox delivery must be tested.
+   Do not make a real UPI payment while testing.
+
+NEXT TIME: double-click START WEB49.cmd again. Email settings are
+encrypted for your current Windows account with Windows DPAPI.
+Use CHANGE EMAIL SETUP.cmd if the SMTP login/key changes.
+
+YOUR EXCEL WORKBOOK: double-click OPEN DATA FOLDER.cmd.
+The actual file is WEB49 USERS.xlsx. Close the server before opening
+or editing it in Excel. The bundled blank original is not modified.
+
+Keep the terminal open while using the website. Press Ctrl+C to stop.
+This launcher is for private testing on your own PC; it does not publish
+the site to the internet. Online hosting needs separate secure configuration.
